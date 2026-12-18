@@ -38,7 +38,7 @@ elseif(Test-Path -LiteralPath $oldConfig){$body=Get-Content -LiteralPath $oldCon
 else{$body=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'CameraToolsByFBX.ini') -Raw}
 $body=$body -replace '(?m)^\[HeadDrive\]\s*$', '[CameraToolsByFBX]'
 if($body -notmatch '(?m)^\[CameraToolsByFBX\]') {throw 'Invalid configuration section.'}
-foreach($entry in @(@('R3CenterEnabled','1'),@('TrackingEnabled','1'),@('AutoCenterOnVehicleEntry','1'),@('CameraHeight','0'),@('CameraLateral','0'),@('CameraForward','0'),@('CameraTiltDegrees','0'),@('AxisYaw','1'),@('AxisPitch','1'),@('AxisRoll','0'),@('AxisX','1'),@('AxisY','0'),@('AxisZ','1'),@('LeanGain','0.4'),@('LeanLimitMetres','0.10'))){
+foreach($entry in @(@('DriftCamera','0'),@('DriftStrength','1'),@('DriftMaxDegrees','60'),@('DriftSmoothingSeconds','0.15'),@('DriftMinSpeedKmh','15'),@('LockToHorizon','0'),@('HorizonStrength','0.75'),@('HorizonPitch','1'),@('HorizonRoll','1'),@('GForceMotion','0'),@('GForceSensitivity','1'),@('GForceSmoothingSeconds','0.12'),@('GForceLimitMetres','0.08'),@('GForceTiltDegrees','2'),@('GForceLongitudinal','1'),@('GForceLateral','1'),@('GForceVertical','1'),@('R3CenterEnabled','1'),@('TrackingEnabled','1'),@('AutoCenterOnVehicleEntry','1'),@('CameraHeight','0'),@('CameraLateral','0'),@('CameraForward','0'),@('CameraTiltDegrees','0'),@('AxisYaw','1'),@('AxisPitch','1'),@('AxisRoll','0'),@('AxisX','1'),@('AxisY','0'),@('AxisZ','1'),@('LeanGain','0.4'),@('LeanLimitMetres','0.10'))){
     $pattern='(?m)^\s*'+$entry[0]+'\s*='
     if($body -notmatch $pattern){$body=$body -replace '(?m)^\[CameraToolsByFBX\]\s*$',("[CameraToolsByFBX]`r`n"+$entry[0]+'='+$entry[1])}
 }
@@ -58,5 +58,5 @@ try {
     if($hadConfig){Copy-Item -LiteralPath $previousConfig -Destination $config -Force}
     throw
 }
-Write-Host "Installed Camera Tools by FBX 0.9.2 in $root. Menu: F11 or hold L3+R3. Recenter: tap R3. Backups: $backups"
+Write-Host "Installed Camera Tools by FBX 0.9.3 in $root. Menu: F11 or RB/R1 + D-pad Right. Recenter: tap R3. Backups: $backups"
 

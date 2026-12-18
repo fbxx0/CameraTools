@@ -1,4 +1,4 @@
-CAMERA TOOLS BY FBX 0.9.2 - INSTALLATION
+CAMERA TOOLS BY FBX 0.9.3 - INSTALLATION
 
 REQUIREMENTS
 Windows x64; GTA VI build 1.0.2.1 through Vodka 0.7.7; VISE with hook,
@@ -51,17 +51,26 @@ physical tracking during development was tested with TrackIR.
 QUICK CONTROLS
 F11: menu. Esc/F11: save and close. Arrows: select/change. Enter: activate.
 Tab/Shift+Tab: pages. Hold Shift for larger steps.
-Controller: hold both stick buttons for 0.5 seconds to open/close; D-pad or
+Controller: press RB/R1 + D-pad Right together to open/close; D-pad or
 left stick to navigate/edit; A/Cross to activate; B/Circle to save and close;
 LB/RB or L1/R1 for pages; hold X/Square for larger steps.
 Tap R3 (less than 350 ms) to face forward and center the physical head pose.
 R3 centering works with tracking/individual axes disabled and preserves
-manual camera offsets and the player's base pitch. Manual recenter removes
-only head-tracking pitch, rather than forcing the camera to the road pitch.
+all manual camera offsets. Inside a vehicle, the preset is vehicle forward
+and road pitch plus your menu settings. Temporary pad look/tilt never becomes
+the new preset. R3 and Face Forward also reset the physical head center.
+After right-stick look in a vehicle, release the stick: the camera returns
+to the preset after 1.5 seconds, retaining your current head-tracking pose.
+On foot, manual recenter preserves base pitch and removes head-tracking pitch.
 R3 Recenter is ON by default on the Camera page. Switch it OFF to restore
 normal right-stick-click behavior, including controller look-behind.
 Face Forward in the menu and automatic entry centering are independent.
-The hold-L3+R3 menu shortcut works with R3 Recenter switched off.
+The RB/R1 + D-pad Right menu shortcut works with R3 Recenter switched off.
+L3+R3 remains assigned to the game's focus ability, without R3 recenter.
+While the menu is open, gameplay controls are suppressed, including horn,
+lights, radio, weapons and context-specific controls. After closing the menu,
+release all held buttons, triggers and sticks before gameplay resumes.
+A short 150 ms release guard prevents the closing press leaking into the game.
 
 VEHICLE-ONLY CAMERA ADJUSTMENTS
 Height, left/right, forward/back, static pitch, positional lean and head roll
@@ -77,6 +86,44 @@ Camera page -> Camera Forward / Back. Positive values move forward;
 negative values move backward. Steps: 0.01 m, or 0.05 m with Shift/X/Square.
 Stored as CameraForward in the INI. Reset Camera Offsets also resets it.
 
+EXTRAS TAB - LOCK TO HORIZON AND G-FORCE MOTION
+These effects are OFF by default and apply only in vehicles, independently
+of the Head Tracking toggle. Use Tab or LB/RB to reach Extras.
+
+Lock to Horizon stabilizes vehicle pitch/roll while keeping head look and
+the manual camera preset. Strength: 0-100%, initially 75%; pitch and roll
+can be stabilized separately. 100% fully removes vehicle tilt from the view.
+
+G-Force Motion estimates acceleration from changes in world velocity and
+adds bounded camera inertia for braking, acceleration, turns and bumps.
+Sensitivity: 0-3x (default 1x). Smoothing: 0-0.50 s (default 0.12 s).
+Travel limit: 1-20 cm (default 8 cm). Tilt: 0-10 degrees/G (default 2).
+At 1x, 1 G gives about 3.5 cm travel before the limit. Set tilt to zero
+for position only. Longitudinal, lateral and vertical switches are separate.
+Only this effect is smoothed; no smoothing is added to head tracking.
+G-force movement pauses in the mod menu and resets after vehicle changes
+or gaps in data. It simulates dynamic inertia, not total gravity-inclusive G.
+Reset Extra Settings turns all Extras effects off and restores their defaults.
+Effects and configuration were tested offline; a driving check is pending.
+
+INI keys: LockToHorizon, HorizonStrength (0-1), HorizonPitch, HorizonRoll,
+GForceMotion, GForceSensitivity, GForceSmoothingSeconds, GForceLimitMetres,
+GForceTiltDegrees, GForceLongitudinal, GForceLateral and GForceVertical.
+
+DRIFT CAMERA (EXTRAS TAB)
+Enable Drift Camera to look toward actual travel direction during a slide.
+It uses world velocity, not wheel angle, so countersteering does not reverse
+the camera. Head/controller look stays additive; horizon/G-force effects
+can be used at the same time. It is OFF by default and vehicle-only.
+Strength: 0-100% (default 100%). Max angle: 5-90 degrees (default 60).
+Smoothing: 0-0.50 seconds (default 0.15). Minimum speed: 5-80 km/h (default 15).
+The effect fades in above that speed, ignores tiny tyre slip and fades out
+through spins/reversing instead of turning the view backward. It returns
+smoothly to neutral as the car straightens. Smoothing affects drift only,
+not TrackIR input. Pauses in the mod menu and resets after changing vehicles.
+INI: DriftCamera, DriftStrength (0-1), DriftMaxDegrees,
+DriftSmoothingSeconds, DriftMinSpeedKmh.
+
 TROUBLESHOOTING
 - No menu: verify VISE loads and the ASI is inside Vodka's plugins folder.
   F11 belongs to this mod; F10 belongs to Vodka's first-person mode.
@@ -88,6 +135,8 @@ TROUBLESHOOTING
 - OpenTrack silent: check address/port and other software using the port.
 - Off-center: face forward and tap/release R3; review static camera offsets.
 - Vehicle geometry clips: reduce positional offsets/lean limits.
+- Extras says motion data unavailable: this host could not resolve the
+  optional vehicle motion natives. The existing camera/tracking still works.
 - Different game build: this release's offsets and instruction guards are
   specific to build 1.0.2.1. A successful offline test is not a runtime test
   of another game version. Do not bypass the compatibility checks.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.9.3
+
+- Added optional Drift Camera, following actual travel direction with strength, angle limit, time-based smoothing and minimum-speed controls. Head look remains additive; low-speed, reverse and spin behavior is bounded.
+- Added optional Lock to Horizon with strength and separate vehicle pitch/roll switches.
+- Added optional G-Force Motion with sensitivity, time-based smoothing, total travel/tilt limits and three directional switches. Both effects default off and apply only in vehicles.
+- Added a taller Extras page in the existing BIOS visual style; version remains 0.9.3.
+- Changed the controller menu shortcut to RB/R1 + D-pad Right, pressed together with no hold. L3+R3 is released back to the game's focus ability and does not trigger R3 recenter.
+- Vehicle recenter targets the menu camera preset; accidental controller pitch no longer becomes the new center.
+- Added automatic return 1.5 seconds after right-stick look, preserving the physical head pose.
+- Menu input capture now suppresses the game's complete runtime control catalogue, with fallback controls, release capture for every button/trigger/stick and a 150 ms closing guard.
+- Hand visibility and 900-degree steering changes are deferred and are not included.
+
 ## 0.9.2
 
 - Limited static offsets, positional lean and roll to vehicles; on-foot yaw/pitch tracking stays active with the original camera geometry.
