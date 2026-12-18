@@ -1,0 +1,101 @@
+CAMERA TOOLS BY FBX 0.9.2 - INSTALLATION
+
+REQUIREMENTS
+Windows x64; GTA VI build 1.0.2.1 through Vodka 0.7.7; VISE with hook,
+HUD and keyboard APIs (ABI >= 1.6). Install VISE separately.
+TrackIR users also need the official TrackIR software and a working device.
+
+AUTOMATIC INSTALLATION
+1. Close the game and extract the whole ZIP to a normal folder.
+2. Double-click Install.cmd and select vodka.exe in your Vodka folder.
+3. The installer copies the plugin, preserves existing settings and backs up
+   the previous plugin/config in <Vodka>\CameraToolsByFBX-backups.
+   An older HeadDrive.asi is moved out of the plugins folder automatically.
+4. Start your tracking software, launch the game through Vodka, activate
+   first-person mode with Vodka's F10 and open the mod menu with F11.
+
+Command-line alternative (replace the example path):
+powershell.exe -NoProfile -STA -ExecutionPolicy Bypass -File .\Install.ps1 -VodkaDir "D:\Games\Vodka"
+The execution-policy option applies only to this PowerShell process.
+
+MANUAL INSTALLATION
+1. Close the game.
+2. Copy CameraToolsByFBX.asi to <Vodka>\plugins\CameraToolsByFBX.asi.
+3. For a fresh install, copy CameraToolsByFBX.ini to the Vodka folder,
+   alongside vodka.exe. On upgrade, keep your existing INI. A missing
+   CameraForward setting defaults to zero.
+4. If present, move HeadDrive.asi out of <Vodka>\plugins. Do not load both.
+5. Launch as described above. No DLL belongs in the GTA game folder.
+
+TRACKIR SETUP
+1. Start TrackIR software and confirm it follows your head.
+2. Leave Source=TrackIR and TrackIRDll=auto in CameraToolsByFBX.ini.
+   The plugin searches the NaturalPoint registry and standard install folders
+   for NPClient64.dll. For a custom location, set TrackIRDll to its full path.
+3. Start TrackIR before launching the game. Compatibility profile ID 3750 is
+   used; TrackIR may identify it as Unity64. This is not a dedicated assigned
+   Camera Tools profile. Adjust your TrackIR profile curves to taste.
+4. Sit facing forward and briefly click/release the right stick to center.
+   You can also use Face Forward in the menu; it applies after closing it.
+
+OPENTRACK SETUP
+1. With the game closed, set Source=OpenTrack in CameraToolsByFBX.ini.
+2. Configure OpenTrack's UDP output to 127.0.0.1, port 4242, and start tracking.
+3. Keep UDPPort=4242, or change both ends to the same unused port.
+4. Launch the game and center while facing forward.
+The receiver expects 48-byte packets: six little-endian doubles in order
+x, y, z, yaw, pitch, roll; translation in centimetres, rotation in degrees.
+Only local loopback packets are accepted. UDP parsing is tested offline;
+physical tracking during development was tested with TrackIR.
+
+QUICK CONTROLS
+F11: menu. Esc/F11: save and close. Arrows: select/change. Enter: activate.
+Tab/Shift+Tab: pages. Hold Shift for larger steps.
+Controller: hold both stick buttons for 0.5 seconds to open/close; D-pad or
+left stick to navigate/edit; A/Cross to activate; B/Circle to save and close;
+LB/RB or L1/R1 for pages; hold X/Square for larger steps.
+Tap R3 (less than 350 ms) to face forward and center the physical head pose.
+R3 centering works with tracking/individual axes disabled and preserves
+manual camera offsets and the player's base pitch. Manual recenter removes
+only head-tracking pitch, rather than forcing the camera to the road pitch.
+R3 Recenter is ON by default on the Camera page. Switch it OFF to restore
+normal right-stick-click behavior, including controller look-behind.
+Face Forward in the menu and automatic entry centering are independent.
+The hold-L3+R3 menu shortcut works with R3 Recenter switched off.
+
+VEHICLE-ONLY CAMERA ADJUSTMENTS
+Height, left/right, forward/back, static pitch, positional lean and head roll
+apply only inside vehicles. On foot, the game keeps its original camera
+position/tilt and head yaw/pitch tracking still works. Your vehicle camera
+settings remain saved and resume when you enter a vehicle again.
+New installations default to a 10 cm lean limit and 0.4x lean sensitivity
+(LeanLimitMetres=0.10 and LeanGain=0.4). Existing custom values are preserved.
+These are physical lean defaults; the static CameraForward default is zero.
+
+NEW CAMERA FORWARD / BACK SETTING
+Camera page -> Camera Forward / Back. Positive values move forward;
+negative values move backward. Steps: 0.01 m, or 0.05 m with Shift/X/Square.
+Stored as CameraForward in the INI. Reset Camera Offsets also resets it.
+
+TROUBLESHOOTING
+- No menu: verify VISE loads and the ASI is inside Vodka's plugins folder.
+  F11 belongs to this mod; F10 belongs to Vodka's first-person mode.
+- No tracking: check Source, start the tracking software before the game,
+  and check the Head Tracking toggle. With TrackIR, verify the 64-bit DLL
+  path. Tools\Check-TrackIR.exe is an optional live diagnostic; run it with
+  the game closed and TrackIR software running.
+- Wrong direction: check axis inversion and tracker curves in the INI.
+- OpenTrack silent: check address/port and other software using the port.
+- Off-center: face forward and tap/release R3; review static camera offsets.
+- Vehicle geometry clips: reduce positional offsets/lean limits.
+- Different game build: this release's offsets and instruction guards are
+  specific to build 1.0.2.1. A successful offline test is not a runtime test
+  of another game version. Do not bypass the compatibility checks.
+
+UNINSTALL / RESTORE
+Close the game. Remove <Vodka>\plugins\CameraToolsByFBX.asi. Keep or remove
+<Vodka>\CameraToolsByFBX.ini. Previous versions/settings can be restored
+from CameraToolsByFBX-backups while the game is closed. Load only one
+camera-tracking plugin at a time.
+
+Support the author: https://buymeacoffee.com/fbxx
